@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تفاصيل المنتج | أرياف</title>
-<meta name="description" content="تفاصيل المنتج وتوصيل مجاني خلال 40 دقيقة في عمان - أرياف">
+<title>تفاصيل المنتج | مواشي MLS</title>
+<meta name="description" content="تفاصيل المنتج وتوصيل مجاني خلال 40 دقيقة في عمان - مواشي MLS">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#004d7a">
 <meta property="og:type" content="product">
-<meta property="og:site_name" content="أرياف">
+<meta property="og:site_name" content="مواشي MLS">
 <meta property="og:locale" content="ar_OM">
-<meta property="og:title" content="تفاصيل المنتج | أرياف">
-<meta property="og:description" content="توصيل مجاني خلال 40 دقيقة في عمان - أرياف">
+<meta property="og:title" content="تفاصيل المنتج | مواشي MLS">
+<meta property="og:description" content="توصيل مجاني خلال 40 دقيقة في عمان - مواشي MLS">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/mls-logo.png" type="image/png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -30,7 +30,7 @@ a { text-decoration: none; color: inherit; }
 .Header_header__HSEQ9 { max-width: 1400px; margin: 0 auto; padding: 10px 15px; }
 .Header_nav__DVSK7 { display: flex; justify-content: space-between; align-items: center; }
 .Header_logoWithCatalog__v4fgc { display: flex; align-items: center; gap: 10px; }
-.Logo_logo__oq6_b { display: block; width: 35px; height: 35px; position: relative; }
+.Logo_logo__oq6_b { display: block; width: 42px; height: 42px; position: relative; }
 .Logo_fullLogo__l2rPp { width: 100%; height: 100%; object-fit: contain; }
 .Header_sideWrapper__3FSV4 { display: flex; align-items: center; gap: 8px; }
 .CartButton_wrapper__DN_bX { display: flex; align-items: center; gap: 6px; }
@@ -116,7 +116,7 @@ h1 { font-size: 24px; color: #111; line-height: 1.5; font-weight: 800; }
   <header class="Header_header__HSEQ9">
     <div class="Header_nav__DVSK7">
       <div class="Header_logoWithCatalog__v4fgc">
-        <a class="Logo_logo__oq6_b" href="/"><img alt="أرياف" src="/assets/images/areaf-logo.webp" class="Logo_fullLogo__l2rPp"></a>
+        <a class="Logo_logo__oq6_b" href="/"><img alt="مواشي MLS" src="/assets/images/mls-logo.png" class="Logo_fullLogo__l2rPp"></a>
         <button class="Header_homeBtn__Z1xQp" onclick="window.location.href='/#products'">المنتجات</button>
       </div>
       <div class="Header_sideWrapper__3FSV4">
@@ -177,7 +177,7 @@ h1 { font-size: 24px; color: #111; line-height: 1.5; font-weight: 800; }
   </div>
 </main>
 
-<footer class="footer">أرياف — توصيل المنتجات الطازجة في عمان 🇴🇲<br>
+<footer class="footer">مواشي MLS — توصيل المنتجات الطازجة في عمان 🇴🇲<br>
 <a href="/prices">أسعار منتجاتنا اليوم</a> · <a href="/terms.html">الشروط والأحكام</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/returns.html">سياسة الاسترجاع</a></footer>
 
 <!-- شريط السلة العائم السفلي -->
@@ -237,18 +237,18 @@ function renderProduct(product, products) {
     document.getElementById('p-price').textContent = product.price;
     document.getElementById('p-price').setAttribute('content', product.price);
     const img = document.getElementById('p-img');
-    img.src = product.img || '/assets/images/areaf-logo.webp';
-    img.alt = name + ' - أرياف عمان';
-    document.getElementById('p-heading').textContent = name + ' — توصيل طازج في عمان من أرياف';
+    img.src = product.img || '/assets/images/mls-logo.png';
+    img.alt = name + ' - مواشي MLS عمان';
+    document.getElementById('p-heading').textContent = name + ' — توصيل طازج في عمان من مواشي MLS';
     document.getElementById('p-longdesc').textContent =
-        'اطلب ' + name + ' الآن من متجر أرياف الإلكتروني واحصل على توصيل مجاني وسريع خلال 40 دقيقة لجميع مناطق عمان. ' +
+        'اطلب ' + name + ' الآن من متجر مواشي MLS الإلكتروني واحصل على توصيل مجاني وسريع خلال 40 دقيقة لجميع مناطق عمان. ' +
         (product.desc || '') +
         ' نحرص على وصول منتجاتنا طازجة يومياً من المزرعة إلى باب بيتك، مع إمكانية الدفع عند الاستلام أو بالكي نت.';
 
-    document.title = name + ' بسعر ' + product.price + ' ر.ع | توصيل مجاني في عمان - أرياف';
+    document.title = name + ' بسعر ' + product.price + ' ر.ع | توصيل مجاني في عمان - مواشي MLS';
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content',
-        name + ' من أرياف بسعر ' + product.price + ' ر.ع شامل التوصيل — توصيل مجاني خلال 40 دقيقة لجميع مناطق عمان. اطلب أونلاين الآن.');
+        name + ' من مواشي MLS بسعر ' + product.price + ' ر.ع شامل التوصيل — توصيل مجاني خلال 40 دقيقة لجميع مناطق عمان. اطلب أونلاين الآن.');
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', document.title);
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -335,7 +335,7 @@ function showNotFound() {
     document.getElementById('loadingBox').classList.add('hidden');
     document.getElementById('notFoundBox').classList.remove('hidden');
     document.getElementById('crumb-name').textContent = 'غير متوفر';
-    document.title = 'المنتج غير متوفر | أرياف';
+    document.title = 'المنتج غير متوفر | مواشي MLS';
 }
 
 function calculateTotal() {
