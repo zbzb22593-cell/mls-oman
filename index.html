@@ -41,7 +41,7 @@ snaptr('track', 'PAGE_VIEW');
     --bg: #f6f8f6;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--ink); padding-bottom: 110px; }
+  body { background: var(--bg); color: var(--ink); padding-bottom: 20px; }
   a { text-decoration: none; color: inherit; }
   img { max-width: 100%; }
 
@@ -109,24 +109,12 @@ snaptr('track', 'PAGE_VIEW');
   .offer-actions { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
   .price { font-size: 24px; font-weight: 800; color: var(--green); white-space: nowrap; }
   .price small { font-size: 13px; font-weight: 700; }
-  .qty {
-    display: inline-flex; align-items: center; gap: 4px; background: #f3f6f3;
-    border: 1px solid var(--line); border-radius: 11px; padding: 4px;
-  }
-  .qty button {
-    width: 30px; height: 30px; border: none; border-radius: 8px; background: #fff;
-    color: var(--green-dark); font-size: 17px; font-weight: 800; cursor: pointer; line-height: 1;
-    box-shadow: 0 1px 3px rgba(0,0,0,.08);
-  }
-  .qty button:active { transform: scale(.95); }
-  .qty span { min-width: 22px; text-align: center; font-weight: 800; font-size: 14px; }
   .add-btn {
     flex: 1; min-width: 150px; background: var(--green); color: #fff; border: none;
-    border-radius: 12px; padding: 12px 16px; font-weight: 800; font-size: 14px;
+    border-radius: 12px; padding: 12px 16px; font-weight: 800; font-size: 15px;
     cursor: pointer; transition: background .2s;
   }
   .add-btn:hover { background: var(--green-dark); }
-  @media (max-width: 360px) { .add-btn { flex-basis: 100%; } }
 
   .info-section {
     background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
@@ -139,28 +127,6 @@ snaptr('track', 'PAGE_VIEW');
 
   .footer { text-align: center; color: #9ca3af; font-size: 13px; padding: 28px 15px 10px; }
   .footer a { color: var(--green); }
-
-  /* ── شريط السلة العائم ── */
-  .floating-cart {
-    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%) translateY(150%);
-    width: calc(100% - 28px); max-width: 520px; background: var(--green); color: #fff;
-    border-radius: 14px; padding: 13px 18px; display: flex; justify-content: space-between;
-    align-items: center; box-shadow: 0 12px 30px rgba(27,67,50,.35); z-index: 1000;
-    cursor: pointer; transition: transform .25s ease; font-weight: 800; font-size: 14px;
-  }
-  .floating-cart.show { transform: translateX(-50%) translateY(0); }
-  .floating-cart .fc-badge {
-    background: rgba(255,255,255,.22); border-radius: 999px; padding: 3px 10px; font-size: 12px;
-  }
-
-  /* ── تنبيه الإضافة ── */
-  .toast {
-    position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-12px);
-    background: var(--green-dark); color: #fff; padding: 10px 20px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .25s ease;
-    z-index: 1200; box-shadow: 0 8px 20px rgba(0,0,0,.2);
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -226,12 +192,7 @@ snaptr('track', 'PAGE_VIEW');
             <meta itemprop="price" content="50.000">
             <span>50.000</span> <small>ر.ع</small>
           </div>
-          <div class="qty">
-            <button type="button" aria-label="تقليل الكمية" onclick="changeOfferQty('australian', -1)">−</button>
-            <span id="qty-australian">1</span>
-            <button type="button" aria-label="زيادة الكمية" onclick="changeOfferQty('australian', 1)">+</button>
-          </div>
-          <button type="button" class="add-btn" onclick="addOffer('australian')">أضف إلى السلة 🛒</button>
+          <button type="button" class="add-btn" onclick="orderNow('australian')">اطلب الآن</button>
         </div>
       </div>
     </article>
@@ -263,12 +224,7 @@ snaptr('track', 'PAGE_VIEW');
             <meta itemprop="price" content="27.000">
             <span>27.000</span> <small>ر.ع</small>
           </div>
-          <div class="qty">
-            <button type="button" aria-label="تقليل الكمية" onclick="changeOfferQty('somali', -1)">−</button>
-            <span id="qty-somali">1</span>
-            <button type="button" aria-label="زيادة الكمية" onclick="changeOfferQty('somali', 1)">+</button>
-          </div>
-          <button type="button" class="add-btn" onclick="addOffer('somali')">أضف إلى السلة 🛒</button>
+          <button type="button" class="add-btn" onclick="orderNow('somali')">اطلب الآن</button>
         </div>
       </div>
     </article>
@@ -289,13 +245,6 @@ snaptr('track', 'PAGE_VIEW');
 <footer class="footer">أرياف — توصيل المنتجات الطازجة في عمان OM<br>
 <a href="/">الرئيسية</a> · <a href="/terms.html">الشروط والأحكام</a> · <a href="/privacy.html">سياسة الخصوصية</a></footer>
 
-<div class="toast" id="toast">تمت الإضافة إلى السلة ✅</div>
-
-<div class="floating-cart" id="floatingCart" onclick="goToCart()">
-  <span>🛒 عرض السلة</span>
-  <span class="fc-badge" id="fc-total">0.000 ر.ع</span>
-</div>
-
 <script src="./assets/js/cart.js"></script>
 <script>
   // بيانات العرضين — تُستخدم نفسها عند الإضافة إلى السلة
@@ -314,36 +263,20 @@ snaptr('track', 'PAGE_VIEW');
     }
   };
 
-  const qtyState = { australian: 1, somali: 1 };
-
-  function changeOfferQty(key, delta) {
-    const next = Math.min(20, Math.max(1, (qtyState[key] || 1) + delta));
-    qtyState[key] = next;
-    const el = document.getElementById('qty-' + key);
-    if (el) el.textContent = next;
-  }
-
-  function addOffer(key) {
+  function orderNow(key) {
     const offer = offers[key];
     if (!offer) return;
-    const qty = qtyState[key] || 1;
-    window.CartAdd({
-      name: offer.name,
-      desc: offer.desc,
-      price: offer.price,
-      img: offer.img
-    }, qty);
-    updateCartUI();
-    showToast(qty > 1 ? 'تمت إضافة ' + qty + ' إلى السلة ✅' : 'تمت الإضافة إلى السلة ✅');
-  }
-
-  let toastTimer;
-  function showToast(message) {
-    const toast = document.getElementById('toast');
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    const cart = window.CartGet ? window.CartGet() : [];
+    const exists = cart.some(function (p) { return p.name === offer.name; });
+    if (!exists) {
+      window.CartAdd({
+        name: offer.name,
+        desc: offer.desc,
+        price: offer.price,
+        img: offer.img
+      }, 1);
+    }
+    goToCart();
   }
 
   function goToCart() {
@@ -352,14 +285,7 @@ snaptr('track', 'PAGE_VIEW');
 
   function updateCartUI() {
     const total = window.CartTotal ? window.CartTotal() : 0;
-    const count = window.CartCount ? window.CartCount() : 0;
-    const formatted = total.toFixed(3) + ' ر.ع';
-
-    document.getElementById('header-total').textContent = formatted;
-    document.getElementById('fc-total').textContent = formatted + (count > 1 ? ' · ' + count + ' قطع' : '');
-
-    const bar = document.getElementById('floatingCart');
-    bar.classList.toggle('show', count > 0);
+    document.getElementById('header-total').textContent = total.toFixed(3) + ' ر.ع';
   }
 
   document.addEventListener('DOMContentLoaded', updateCartUI);
