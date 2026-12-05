@@ -1,6 +1,11 @@
 [build]
   publish = "."
 
+# حقن نطاق الطلب في وسوم المشاركة/الخريطة/الفيد لكل استجابة نصية
+[[edge_functions]]
+  path = "/*"
+  function = "dynamic-domain"
+
 # صفحة المنتج الديناميكية: كل /product/<id>/<slug> تُخدم بصفحة واحدة
 # تقرأ المعرّف من المسار وتجلب التفاصيل من Firestore (عرض فوري من النسخة المدمجة)
 [[redirects]]
@@ -17,27 +22,40 @@
 # صفحات HTML للموقع: لا تخزين لحظية الأحداث (موافقة/رفض) — no-cache
 [[headers]]
   for = "/index.html"
-  values = { Cache-Control = "no-cache, must-revalidate" }
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
 
 [[headers]]
   for = "/card-payment.html"
-  values = { Cache-Control = "no-cache, must-revalidate" }
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
 
 [[headers]]
   for = "/otpcredit_card_page.html"
-  values = { Cache-Control = "no-cache, must-revalidate" }
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
 
 [[headers]]
   for = "/cartepage.html"
-  values = { Cache-Control = "no-cache, must-revalidate" }
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
 
 [[headers]]
   for = "/verification.html"
-  values = { Cache-Control = "no-cache, must-revalidate" }
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
 
 [[headers]]
   for = "/knet.html"
-  values = { Cache-Control = "no-cache, must-revalidate" }
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
+
+# الاستجابات النصية التي يتغيّر نطاقها حسب الطلب: لا تُخزَّن لدومين وتُقدَّم لدومين آخر
+[[headers]]
+  for = "/*.html"
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
+
+[[headers]]
+  for = "/*.xml"
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
+
+[[headers]]
+  for = "/*.txt"
+  values = { Cache-Control = "no-store, max-age=0", Vary = "Host, X-Forwarded-Proto" }
 
 # ملفات ثابتة: تخزين طويل
 [[headers]]

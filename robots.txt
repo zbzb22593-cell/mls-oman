@@ -1,4 +1,4 @@
-# robots.txt — مواشي MLS (althenayanfarms.app)
+# robots.txt — مواشي MLS (example.app)
 # السماح بزحف وفهرسة الصفحة الرئيسية وسلة الطلبات فقط
 # منع زحف صفحات الدفع والتحقق ولوحات التحكم والصفحات الداخلية
 
@@ -41,4 +41,4 @@ User-agent: ClaudeBot
 Disallow: /
 
 # --- خريطة الموقع ---
-Sitemap: https://althenayanfarms.app/sitemap.xml
+Sitemap: https://example.app/sitemap.xml

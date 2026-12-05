@@ -38,6 +38,18 @@ python3 tools/preview_server.py 12000     # معاينة تحاكي توجيها
 `netlify.toml`: `/product/*` → `/product/index.html`، ثم كل ما تبقى → `/index.html`.
 Netlify يخدم الملفات الحقيقية قبل تطبيق الـ redirects.
 
+## نطاق المشاركة (Dynamic domain)
+
+- النطاق النائب الواحد `example.app` مكتوب في HTML/XML/TXT: `canonical`، `og:*`،
+  `twitter:*`، JSON-LD، `sitemap.xml`، `feed.xml`، و`robots.txt`.
+- `netlify/edge-functions/dynamic-domain.js` يقرأ `Host` و`X-Forwarded-Proto`،
+  ويستبدل النطاق النائب في الاستجابات النصية، ويضبط `Cache-Control: no-store`
+  و`Vary: Host, X-Forwarded-Proto`. لا تعتمد على JavaScript لتحديد النطاق لأن
+  زواحف واتساب/فيسبوك لا تشغّله.
+- `tools/preview_server.py` يطبّق نفس الاستبدال محلياً، لذا يكفي:
+  `curl -s -H 'Host: alpha.test' -H 'X-Forwarded-Proto: https' http://127.0.0.1:12000/`
+- صورة المشاركة الثابتة: `assets/images/og-cover.jpg` (1200×630، JPEG، أقل من 300KB).
+
 ## تحذير أمني مفتوح
 
 `assets/js/firebase-client.js` يحتوي على `PANEL_EMAIL` و`PANEL_PASSWORD` مكتوبين صريح
