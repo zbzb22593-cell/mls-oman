@@ -211,17 +211,20 @@ snaptr('track', 'PAGE_VIEW');
         .CartItemRow {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
+            gap: 12px;
             padding-bottom: 12px;
         }
         .CartItemDetails {
             display: flex;
             gap: 12px;
-            align-items: center;
+            align-items: flex-start;
+            flex: 1;
+            min-width: 0;
         }
         .CartItemImg {
-            width: 70px;
-            height: 70px;
+            width: 78px;
+            height: 78px;
             border-radius: 12px;
             overflow: hidden;
             flex-shrink: 0;
@@ -236,12 +239,73 @@ snaptr('track', 'PAGE_VIEW');
             font-size: 15px;
             font-weight: 700;
             color: #111;
-            margin-bottom: 2px;
+            line-height: 1.5;
+            margin-bottom: 3px;
         }
         .CartItemDesc {
             font-size: 12px;
             color: #718096;
+            line-height: 1.6;
             margin-bottom: 6px;
+            word-break: break-word;
+        }
+        .CartItemUnit {
+            font-size: 12px;
+            color: #2d6a4f;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .CartEmpty {
+            text-align: center;
+            padding: 28px 16px;
+            color: #718096;
+        }
+        .CartEmptyIcon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .CartEmpty p {
+            font-size: 15px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 14px;
+        }
+        .CartEmptyBtn {
+            display: inline-block;
+            background: #2d6a4f;
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+        .CartEmptyBtn:hover {
+            background: #1b4332;
+        }
+        @media (max-width: 520px) {
+            .CartItemRow { flex-wrap: wrap; gap: 8px; row-gap: 8px; }
+            .CartItemDetails { flex: 1 1 100%; gap: 10px; padding-inline-end: 26px; }
+            .CartItemImg { width: 64px; height: 64px; border-radius: 10px; }
+            .CartItemName { font-size: 14px; }
+            .CartItemDesc {
+                font-size: 11.5px;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .CartItemPriceAndQty {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                padding-inline-end: 0;
+                padding-top: 8px;
+                border-top: 1px dashed #e2e8f0;
+            }
+            .CartItemPrice { font-size: 15px; }
+            .QtyControls { gap: 8px; padding: 2px 8px; }
+            .QtyControls button { padding: 2px 6px; }
         }
         .SpecialRequestBtn {
             background: #f8f9fa;
@@ -257,6 +321,8 @@ snaptr('track', 'PAGE_VIEW');
             flex-direction: column;
             align-items: flex-end;
             gap: 10px;
+            flex-shrink: 0;
+            padding-inline-end: 24px;
         }
         .CartItemPrice {
             font-size: 15px;
@@ -645,7 +711,7 @@ snaptr('track', 'PAGE_VIEW');
 
 
     <div class="ContentWrapper_container__T9e2i">
-        <h1 class="Typography_h1__cT2UT">أرياف</h1>
+        <h1 class="Typography_h1__cT2UT">سلة الطلبات</h1>
         
         <div class="FilterPresets_wrapper__sSfR_">
             <div class="FilterPresets_filter__czMu5">
@@ -856,14 +922,23 @@ snaptr('track', 'PAGE_VIEW');
             const cart = window.CartGet ? window.CartGet() : [];
 
             if (cart.length === 0) {
-                container.innerHTML = `<div style="text-align:center; padding: 20px; color: #718096;">السلة فارغة حالياً</div>`;
+                container.innerHTML = `
+                    <div class="CartEmpty">
+                        <div class="CartEmptyIcon">🛒</div>
+                        <p>السلة فارغة حالياً</p>
+                        <a class="CartEmptyBtn" href="index.html">تصفّح عروض الذبائح</a>
+                    </div>`;
                 updateTotals();
                 return;
             }
 
-            container.innerHTML = cart.map((item, idx) => `
+            container.innerHTML = cart.map((item, idx) => {
+                const unitPrice = parseFloat(item.price) || 0;
+                const lineTotal = unitPrice * item.qty;
+                const safeName = item.name.replace(/'/g, "\\'");
+                return `
                 <div class="CartItemRow" style="border-bottom: 1px solid #edf2f7; margin-bottom: 12px; position: relative;">
-                    <button class="RemoveItemBtn" onclick="removeItem('${item.name.replace(/'/g, "\\'")}')" title="حذف المنتج">✕</button>
+                    <button class="RemoveItemBtn" onclick="removeItem('${safeName}')" title="حذف المنتج">✕</button>
                     <div class="CartItemDetails">
                         <div class="CartItemImg">
                             <img src="${item.img}" alt="${item.name}">
@@ -871,19 +946,21 @@ snaptr('track', 'PAGE_VIEW');
                         <div>
                             <div class="CartItemName">${item.name}</div>
                             <div class="CartItemDesc">${item.desc || ''}</div>
+                            <div class="CartItemUnit">${unitPrice.toFixed(3)} ر.ع للوحدة</div>
                             <button class="SpecialRequestBtn" onclick="toggleNotes()">📝 إضافة ملاحظة</button>
                         </div>
                     </div>
                     <div class="CartItemPriceAndQty">
-                        <div class="CartItemPrice">${(parseFloat(item.price) * item.qty).toFixed(3)} ر.ع</div>
+                        <div class="CartItemPrice">${lineTotal.toFixed(3)} ر.ع</div>
                         <div class="QtyControls">
-                            <button onclick="changeQty('${item.name.replace(/'/g, "\\'")}', -1)">-</button>
+                            <button onclick="changeQty('${safeName}', -1)">-</button>
                             <span>${item.qty}</span>
-                            <button onclick="changeQty('${item.name.replace(/'/g, "\\'")}', 1)">+</button>
+                            <button onclick="changeQty('${safeName}', 1)">+</button>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
             updateTotals();
         }
 
