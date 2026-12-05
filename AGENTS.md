@@ -48,7 +48,7 @@ Netlify يخدم الملفات الحقيقية قبل تطبيق الـ redire
   زواحف واتساب/فيسبوك لا تشغّله.
 - `tools/preview_server.py` يطبّق نفس الاستبدال محلياً، لذا يكفي:
   `curl -s -H 'Host: alpha.test' -H 'X-Forwarded-Proto: https' http://127.0.0.1:12000/`
-- صورة المشاركة الثابتة: `assets/images/og-cover.jpg` (1200×630، JPEG، أقل من 300KB).
+- صورة المشاركة الثابتة: `assets/images/mls-logo.png` (120×120، PNG).
 
 ## تحذير أمني مفتوح
 
